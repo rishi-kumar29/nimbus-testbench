@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nimbus_testbench"
+description = "Nimbus SDK: ML models, robustness testing, and analytics utilities"
+readme = "readme.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Nimbus Testbench Team", email = "noreply@example.com" }
+]
+dynamic = ["version", "dependencies"]
+keywords = ["nimbus_testbench", "sdk", "machine-learning", "time-series", "robustness", "testing"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+]
+
+[project.urls]
+Homepage = "https://example.com/nimbus_testbench"
+Source = "https://example.com/nimbus_testbench"
+Issues = "https://example.com/nimbus_testbench/issues"
+
+# Keep a single source of truth for version via the existing module
+[tool.setuptools.dynamic]
+version = { attr = "models.mixture_of_experts._version.__version__" }
+
+# Pull dependencies directly from requirement.txt for parity with setup.py
+dependencies = { file = ["requirement.txt"] }
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["models*", "testing*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.py"]
+
+
